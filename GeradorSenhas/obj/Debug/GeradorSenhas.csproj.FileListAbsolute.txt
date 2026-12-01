@@ -1,0 +1,7 @@
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\bin\Debug\GeradorSenhas.exe.config
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\bin\Debug\GeradorSenhas.exe
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\bin\Debug\GeradorSenhas.pdb
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\obj\Debug\GeradorSenhas.csproj.AssemblyReference.cache
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\obj\Debug\GeradorSenhas.csproj.CoreCompileInputs.cache
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\obj\Debug\GeradorSenhas.exe
+C:\Users\Administrador\source\repos\SimuladorCopa\GeradorSenhas\GeradorSenhas\obj\Debug\GeradorSenhas.pdb
