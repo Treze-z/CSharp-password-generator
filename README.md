@@ -1,2 +1,7 @@
 ## Just Learning
-This is my first attempt at building something with C#. Created for learning purposes, this is not a complex password generator. I hope to improve it over the next few days.
+
+# C# Password Generator
+
+A simple console-based password generator built with C#.
+
+The application allows users to generate random passwords with customizable lengths, using letters, numbers, and special characters. It also uses cryptographically secure random number generation.
