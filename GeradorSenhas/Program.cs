@@ -5,12 +5,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
+using System.Security.Cryptography;
 
 namespace GeradorSenhas
 {
     internal class Program
     {
-        
+
         static void Main(string[] args)
         {
             Console.ForegroundColor = ConsoleColor.Blue;
@@ -35,11 +36,10 @@ namespace GeradorSenhas
                     break;
                 }
                 string caracteres = "abcdefghjklmnpqrstuvwxyzçABCDEFGHJKLMNPQRSTUVWXYZLÇ0123456789!@#$%&*_";
-                Random gerador = new Random();
                 StringBuilder senha = new StringBuilder();
                 for (int i = 0; i < tamanho; i++)
                 {
-                    int indice = gerador.Next(caracteres.Length);
+                    int indice = RandomNumberGenerator.GetInt32(caracteres.Length);
                     senha.Append(caracteres[indice]);
                 }
 
@@ -51,24 +51,23 @@ namespace GeradorSenhas
                 ConsoleKey answer = Console.ReadKey(intercept: true).Key; // lê a tecla pressionada pelo usuário sem exibir na tela
                 while (answer != ConsoleKey.Y && answer != ConsoleKey.N) // adiciona uma validação para aceitar apenas 'Y' ou 'N'
                 {
-                   Console.ForegroundColor = ConsoleColor.Red;
-                   Console.WriteLine("\nInvalid option. Please enter 'Y' or 'N'.");
-                   answer = Console.ReadKey(intercept: true).Key;
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("\nInvalid option. Please enter 'Y' or 'N'.");
+                    answer = Console.ReadKey(intercept: true).Key;
                 }
-                  if (answer == ConsoleKey.Y)
-                  {
+                if (answer == ConsoleKey.Y)
+                {
                     Console.ForegroundColor = ConsoleColor.Blue;
                     continue;
-                  }
-                  else if (answer == ConsoleKey.N)
-                  {
+                }
+                else if (answer == ConsoleKey.N)
+                {
                     Console.ForegroundColor = ConsoleColor.Blue;
                     Console.WriteLine("\nThank you for using the Password Generator!");
                     Thread.Sleep(3000);
                     break;
-                  }
-            } 
+                }
+            }
         }
     }
 }
- 
