@@ -34,7 +34,11 @@ namespace GeradorSenhas
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine($"\nSenha gerada: {senha}\n");
             Console.WriteLine("\nPressione ESC para sair.\n");
-            Console.ReadKey();
+
+            while (Console.ReadKey(intercept: true).Key != ConsoleKey.Escape) // condição para fechar o programa somente com o ESC
+            { 
+                    
+            }
         }
     }
 }
