@@ -12,28 +12,34 @@ namespace GeradorSenhas
         static void Main(string[] args)
         {
             Console.ForegroundColor = ConsoleColor.Blue;
-            Console.WriteLine("Gerador de senhas");
+            Console.WriteLine("Password Generator");
 
-            Console.Write("\nDigite o tamanho da senha desejada: ");
-            if (!int.TryParse(Console.ReadLine(), out int tamanho) || tamanho <= 0) // o que esse TryParse com o ! e os pipes fazem? 
+            int tamanho;
+
+            while (true) // adicionado um loop para validar o input e retornar caso não seja válido
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("ta loco digita direito");
-                return;  // o que esse return faz? 
-            }
+                Console.Write("\nPlease enter the desired password length: ");
 
+                if (!int.TryParse(Console.ReadLine(), out tamanho) || tamanho < 10)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Please enter a valid number. Minimum length: 10 characters.");
+                    continue;
+                }
+            break;
+            }
             string caracteres = "abcdefghjklmnpqrstuvwxyzçABCDEFGHJKLMNPQRSTUVWXYZLÇ0123456789!@#$%&*_";
             Random gerador = new Random();
             StringBuilder senha= new StringBuilder();
             for (int i = 0; i < tamanho; i++)
             {
                 int indice = gerador.Next(caracteres.Length);
-                senha.Append(caracteres[indice]); // o que esse append faz?
+                senha.Append(caracteres[indice]); 
             }
 
             Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine($"\nSenha gerada: {senha}\n");
-            Console.WriteLine("\nPressione ESC para sair.\n");
+            Console.WriteLine($"\nPassword: {senha}\n");
+            Console.WriteLine("\nPress ESC to exit.\n");
 
             while (Console.ReadKey(intercept: true).Key != ConsoleKey.Escape) // condição para fechar o programa somente com o ESC
             { 
@@ -42,3 +48,4 @@ namespace GeradorSenhas
         }
     }
 }
+ 
