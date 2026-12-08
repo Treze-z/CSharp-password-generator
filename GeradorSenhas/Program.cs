@@ -6,6 +6,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
 using System.Security.Cryptography;
+using PasswordGenerator.Core;
+
 
 namespace GeradorSenhas
 {
@@ -16,7 +18,7 @@ namespace GeradorSenhas
         {
             Console.ForegroundColor = ConsoleColor.Blue;
             Console.WriteLine("Password Generator");
-
+            PasswordGeneratorService generator = new PasswordGeneratorService();
             while (true)
             {
 
@@ -35,13 +37,8 @@ namespace GeradorSenhas
                     }
                     break;
                 }
-                string caracteres = "abcdefghjklmnpqrstuvwxyzçABCDEFGHJKLMNPQRSTUVWXYZLÇ0123456789!@#$%&*_";
-                StringBuilder senha = new StringBuilder();
-                for (int i = 0; i < tamanho; i++)
-                {
-                    int indice = RandomNumberGenerator.GetInt32(caracteres.Length);
-                    senha.Append(caracteres[indice]);
-                }
+
+                string senha = generator.GeneratePassword(tamanho); // chama o gerador através de metodo da biblioteca 
 
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine($"\nPassword: {senha}\n");

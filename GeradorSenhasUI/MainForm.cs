@@ -1,15 +1,16 @@
-namespace GeradorSenhasUI
+using PasswordGenerator.Core;
+namespace GeradorSenhasUI;
+public partial class MainForm : Form
 {
-    public partial class MainForm : Form
+    private void
+        btnGenerate_Click(object sender, EventArgs e)
     {
-        private void
-            btnGenerate_Click(object sender, EventArgs e)
-        {
-
-        }
-        public MainForm()
-        {
-            InitializeComponent();
-        }
+        PasswordGeneratorService generator = new PasswordGeneratorService();
+        string newPassword = generator.GeneratePassword(Convert.ToInt32(nudPasswordLength.Value));
+        txtGeneratedPassword.Text = newPassword;
+    }
+    public MainForm()
+    {
+        InitializeComponent();
     }
 }

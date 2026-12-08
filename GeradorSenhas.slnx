@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="GeradorSenhas/GeradorSenhas.csproj" />
   <Project Path="GeradorSenhasUI/GeradorSenhasUI.csproj" Id="7340b68a-2dc8-4161-bb4d-9bfdcec93b90" />
+  <Project Path="PasswordGenerator.Core/PasswordGenerator.Core.csproj" Id="5c362e56-6d0e-43d3-9b77-09362ec3e140" />
 </Solution>

@@ -30,12 +30,12 @@
         {
             lblTitle = new LinkLabel();
             lblPasswordLenght = new Label();
-            nudPasswordLenght = new NumericUpDown();
+            nudPasswordLength = new NumericUpDown();
             btnGenerate = new Button();
             txtGeneratedPassword = new TextBox();
             btnCopy = new Button();
             lblStatus = new Label();
-            ((System.ComponentModel.ISupportInitialize)nudPasswordLenght).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudPasswordLength).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -59,15 +59,15 @@
             lblPasswordLenght.TabIndex = 1;
             lblPasswordLenght.Text = "Password Lenght";
             // 
-            // nudPasswordLenght
+            // nudPasswordLength
             // 
-            nudPasswordLenght.Location = new Point(172, 237);
-            nudPasswordLenght.Maximum = new decimal(new int[] { 64, 0, 0, 0 });
-            nudPasswordLenght.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
-            nudPasswordLenght.Name = "nudPasswordLenght";
-            nudPasswordLenght.Size = new Size(120, 23);
-            nudPasswordLenght.TabIndex = 2;
-            nudPasswordLenght.Value = new decimal(new int[] { 16, 0, 0, 0 });
+            nudPasswordLength.Location = new Point(172, 237);
+            nudPasswordLength.Maximum = new decimal(new int[] { 64, 0, 0, 0 });
+            nudPasswordLength.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
+            nudPasswordLength.Name = "nudPasswordLength";
+            nudPasswordLength.Size = new Size(120, 23);
+            nudPasswordLength.TabIndex = 2;
+            nudPasswordLength.Value = new decimal(new int[] { 16, 0, 0, 0 });
             // 
             // btnGenerate
             // 
@@ -77,15 +77,16 @@
             btnGenerate.TabIndex = 3;
             btnGenerate.Text = "Generate Password";
             btnGenerate.UseVisualStyleBackColor = true;
-            btnGenerate.Click += this.btnGenerate_Click;
+            btnGenerate.Click += btnGenerate_Click;
             // 
             // txtGeneratedPassword
             // 
-            txtGeneratedPassword.Location = new Point(93, 340);
+            txtGeneratedPassword.Location = new Point(12, 350);
             txtGeneratedPassword.Name = "txtGeneratedPassword";
             txtGeneratedPassword.ReadOnly = true;
-            txtGeneratedPassword.Size = new Size(309, 23);
+            txtGeneratedPassword.Size = new Size(460, 23);
             txtGeneratedPassword.TabIndex = 4;
+            txtGeneratedPassword.TextAlign = HorizontalAlignment.Center;
             // 
             // btnCopy
             // 
@@ -113,13 +114,13 @@
             Controls.Add(btnCopy);
             Controls.Add(txtGeneratedPassword);
             Controls.Add(btnGenerate);
-            Controls.Add(nudPasswordLenght);
+            Controls.Add(nudPasswordLength);
             Controls.Add(lblPasswordLenght);
             Controls.Add(lblTitle);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Password Generator";
-            ((System.ComponentModel.ISupportInitialize)nudPasswordLenght).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudPasswordLength).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -128,7 +129,7 @@
 
         private LinkLabel lblTitle;
         private Label lblPasswordLenght;
-        private NumericUpDown nudPasswordLenght;
+        private NumericUpDown nudPasswordLength;
         private Button btnGenerate;
         private TextBox txtGeneratedPassword;
         private Button btnCopy;
