@@ -28,32 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblTitle = new LinkLabel();
             lblPasswordLenght = new Label();
             nudPasswordLength = new NumericUpDown();
             btnGenerate = new Button();
             txtGeneratedPassword = new TextBox();
             btnCopy = new Button();
             lblStatus = new Label();
+            lblTitle = new Label();
             ((System.ComponentModel.ISupportInitialize)nudPasswordLength).BeginInit();
             SuspendLayout();
             // 
-            // lblTitle
-            // 
-            lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.ForeColor = Color.MediumBlue;
-            lblTitle.Location = new Point(-1, 139);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(485, 67);
-            lblTitle.TabIndex = 0;
-            lblTitle.TabStop = true;
-            lblTitle.Text = "Password Generator";
-            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // lblPasswordLenght
             // 
+            lblPasswordLenght.Anchor = AnchorStyles.Top;
             lblPasswordLenght.AutoSize = true;
-            lblPasswordLenght.Location = new Point(186, 206);
+            lblPasswordLenght.Location = new Point(184, 187);
             lblPasswordLenght.Name = "lblPasswordLenght";
             lblPasswordLenght.Size = new Size(97, 15);
             lblPasswordLenght.TabIndex = 1;
@@ -61,17 +50,20 @@
             // 
             // nudPasswordLength
             // 
-            nudPasswordLength.Location = new Point(172, 237);
+            nudPasswordLength.Anchor = AnchorStyles.Top;
+            nudPasswordLength.Location = new Point(218, 219);
             nudPasswordLength.Maximum = new decimal(new int[] { 64, 0, 0, 0 });
             nudPasswordLength.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             nudPasswordLength.Name = "nudPasswordLength";
-            nudPasswordLength.Size = new Size(120, 23);
+            nudPasswordLength.Size = new Size(36, 23);
             nudPasswordLength.TabIndex = 2;
+            nudPasswordLength.TextAlign = HorizontalAlignment.Center;
             nudPasswordLength.Value = new decimal(new int[] { 16, 0, 0, 0 });
             // 
             // btnGenerate
             // 
-            btnGenerate.Location = new Point(161, 277);
+            btnGenerate.Anchor = AnchorStyles.Top;
+            btnGenerate.Location = new Point(161, 271);
             btnGenerate.Name = "btnGenerate";
             btnGenerate.Size = new Size(151, 23);
             btnGenerate.TabIndex = 3;
@@ -81,6 +73,7 @@
             // 
             // txtGeneratedPassword
             // 
+            txtGeneratedPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtGeneratedPassword.Location = new Point(12, 350);
             txtGeneratedPassword.Name = "txtGeneratedPassword";
             txtGeneratedPassword.ReadOnly = true;
@@ -90,33 +83,50 @@
             // 
             // btnCopy
             // 
+            btnCopy.Anchor = AnchorStyles.Top;
             btnCopy.Location = new Point(161, 389);
             btnCopy.Name = "btnCopy";
             btnCopy.Size = new Size(151, 23);
             btnCopy.TabIndex = 5;
             btnCopy.Text = "Copy Password";
             btnCopy.UseVisualStyleBackColor = true;
+            btnCopy.Click += this.btnCopy_Click;
             // 
             // lblStatus
             // 
-            lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(233, 433);
+            lblStatus.Anchor = AnchorStyles.Top;
+            lblStatus.ForeColor = Color.Green;
+            lblStatus.Location = new Point(116, 434);
             lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(0, 15);
+            lblStatus.Size = new Size(240, 34);
             lblStatus.TabIndex = 6;
+            lblStatus.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblTitle
+            // 
+            lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.MediumBlue;
+            lblTitle.Location = new Point(1, 110);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(483, 67);
+            lblTitle.TabIndex = 7;
+            lblTitle.Text = "Password Generator";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitle.UseMnemonic = false;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(484, 561);
+            Controls.Add(lblTitle);
             Controls.Add(lblStatus);
             Controls.Add(btnCopy);
             Controls.Add(txtGeneratedPassword);
             Controls.Add(btnGenerate);
             Controls.Add(nudPasswordLength);
             Controls.Add(lblPasswordLenght);
-            Controls.Add(lblTitle);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Password Generator";
@@ -126,13 +136,12 @@
         }
 
         #endregion
-
-        private LinkLabel lblTitle;
         private Label lblPasswordLenght;
         private NumericUpDown nudPasswordLength;
         private Button btnGenerate;
         private TextBox txtGeneratedPassword;
         private Button btnCopy;
         private Label lblStatus;
+        private Label lblTitle;
     }
 }
