@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="GeradorSenhas/GeradorSenhas.csproj" />
+  <Project Path="GeradorSenhasUI/GeradorSenhasUI.csproj" Id="7340b68a-2dc8-4161-bb4d-9bfdcec93b90" />
 </Solution>
