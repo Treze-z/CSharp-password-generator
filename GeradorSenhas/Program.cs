@@ -38,8 +38,8 @@ namespace GeradorSenhas
                     break;
                 }
 
-                string senha = generator.GeneratePassword(tamanho); // chama o gerador através de metodo da biblioteca 
-
+                string senha = generator.GeneratePassword(tamanho, true, true, true, true); // chama o gerador através de metodo da biblioteca 
+                454
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine($"\nPassword: {senha}\n");
                 Console.ForegroundColor = ConsoleColor.Blue;

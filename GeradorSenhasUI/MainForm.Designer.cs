@@ -35,6 +35,10 @@
             btnCopy = new Button();
             lblStatus = new Label();
             lblTitle = new Label();
+            chkLowercase = new CheckBox();
+            chkUppercase = new CheckBox();
+            chkNumbers = new CheckBox();
+            chkSpecialCharacters = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)nudPasswordLength).BeginInit();
             SuspendLayout();
             // 
@@ -42,9 +46,11 @@
             // 
             lblPasswordLenght.Anchor = AnchorStyles.Top;
             lblPasswordLenght.AutoSize = true;
-            lblPasswordLenght.Location = new Point(231, 195);
+            lblPasswordLenght.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPasswordLenght.ForeColor = Color.Black;
+            lblPasswordLenght.Location = new Point(224, 196);
             lblPasswordLenght.Name = "lblPasswordLenght";
-            lblPasswordLenght.Size = new Size(97, 15);
+            lblPasswordLenght.Size = new Size(107, 17);
             lblPasswordLenght.TabIndex = 1;
             lblPasswordLenght.Text = "Password Lenght";
             // 
@@ -52,7 +58,7 @@
             // 
             nudPasswordLength.Anchor = AnchorStyles.Top;
             nudPasswordLength.BackColor = Color.Gainsboro;
-            nudPasswordLength.Location = new Point(264, 230);
+            nudPasswordLength.Location = new Point(264, 219);
             nudPasswordLength.Maximum = new decimal(new int[] { 64, 0, 0, 0 });
             nudPasswordLength.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             nudPasswordLength.Name = "nudPasswordLength";
@@ -66,8 +72,8 @@
             btnGenerate.Anchor = AnchorStyles.Top;
             btnGenerate.BackColor = Color.MediumBlue;
             btnGenerate.Font = new Font("Segoe UI", 10F);
-            btnGenerate.ForeColor = Color.White;
-            btnGenerate.Location = new Point(211, 290);
+            btnGenerate.ForeColor = Color.WhiteSmoke;
+            btnGenerate.Location = new Point(211, 260);
             btnGenerate.Name = "btnGenerate";
             btnGenerate.Size = new Size(151, 28);
             btnGenerate.TabIndex = 3;
@@ -80,7 +86,7 @@
             txtGeneratedPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtGeneratedPassword.BackColor = Color.Gainsboro;
             txtGeneratedPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtGeneratedPassword.Location = new Point(12, 338);
+            txtGeneratedPassword.Location = new Point(12, 314);
             txtGeneratedPassword.Name = "txtGeneratedPassword";
             txtGeneratedPassword.ReadOnly = true;
             txtGeneratedPassword.Size = new Size(560, 27);
@@ -93,8 +99,8 @@
             btnCopy.BackColor = Color.MediumBlue;
             btnCopy.Enabled = false;
             btnCopy.Font = new Font("Segoe UI", 10F);
-            btnCopy.ForeColor = Color.White;
-            btnCopy.Location = new Point(211, 389);
+            btnCopy.ForeColor = Color.WhiteSmoke;
+            btnCopy.Location = new Point(211, 371);
             btnCopy.Name = "btnCopy";
             btnCopy.Size = new Size(151, 27);
             btnCopy.TabIndex = 5;
@@ -117,13 +123,71 @@
             lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.MediumBlue;
-            lblTitle.Location = new Point(1, 110);
+            lblTitle.Location = new Point(-2, 110);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(583, 67);
             lblTitle.TabIndex = 7;
             lblTitle.Text = "Password Generator";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             lblTitle.UseMnemonic = false;
+            // 
+            // chkLowercase
+            // 
+            chkLowercase.AutoSize = true;
+            chkLowercase.Checked = true;
+            chkLowercase.CheckState = CheckState.Checked;
+            chkLowercase.Font = new Font("Segoe UI", 9.75F);
+            chkLowercase.ForeColor = Color.WhiteSmoke;
+            chkLowercase.Location = new Point(45, 195);
+            chkLowercase.Name = "chkLowercase";
+            chkLowercase.Size = new Size(128, 21);
+            chkLowercase.TabIndex = 8;
+            chkLowercase.Text = "Lowercase letters";
+            chkLowercase.UseVisualStyleBackColor = true;
+            chkLowercase.CheckedChanged += checkBox1_CheckedChanged;
+            // 
+            // chkUppercase
+            // 
+            chkUppercase.AutoSize = true;
+            chkUppercase.Checked = true;
+            chkUppercase.CheckState = CheckState.Checked;
+            chkUppercase.Font = new Font("Segoe UI", 9.75F);
+            chkUppercase.ForeColor = Color.WhiteSmoke;
+            chkUppercase.Location = new Point(45, 219);
+            chkUppercase.Name = "chkUppercase";
+            chkUppercase.Size = new Size(130, 21);
+            chkUppercase.TabIndex = 9;
+            chkUppercase.Text = "Uppercase letters";
+            chkUppercase.UseVisualStyleBackColor = true;
+            // 
+            // chkNumbers
+            // 
+            chkNumbers.AutoSize = true;
+            chkNumbers.Checked = true;
+            chkNumbers.CheckState = CheckState.Checked;
+            chkNumbers.Font = new Font("Segoe UI", 9.75F);
+            chkNumbers.ForeColor = Color.WhiteSmoke;
+            chkNumbers.Location = new Point(45, 244);
+            chkNumbers.Name = "chkNumbers";
+            chkNumbers.Size = new Size(81, 21);
+            chkNumbers.TabIndex = 10;
+            chkNumbers.Text = "Numbers";
+            chkNumbers.UseVisualStyleBackColor = true;
+            chkNumbers.CheckedChanged += chkNumbers_CheckedChanged;
+            // 
+            // chkSpecialCharacters
+            // 
+            chkSpecialCharacters.AutoSize = true;
+            chkSpecialCharacters.Checked = true;
+            chkSpecialCharacters.CheckState = CheckState.Checked;
+            chkSpecialCharacters.Font = new Font("Segoe UI", 9.75F);
+            chkSpecialCharacters.ForeColor = Color.WhiteSmoke;
+            chkSpecialCharacters.Location = new Point(45, 267);
+            chkSpecialCharacters.Name = "chkSpecialCharacters";
+            chkSpecialCharacters.Size = new Size(132, 21);
+            chkSpecialCharacters.TabIndex = 11;
+            chkSpecialCharacters.Text = "Special characters";
+            chkSpecialCharacters.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
@@ -132,6 +196,10 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DimGray;
             ClientSize = new Size(584, 561);
+            Controls.Add(chkSpecialCharacters);
+            Controls.Add(chkNumbers);
+            Controls.Add(chkUppercase);
+            Controls.Add(chkLowercase);
             Controls.Add(lblTitle);
             Controls.Add(lblStatus);
             Controls.Add(btnCopy);
@@ -157,5 +225,9 @@
         private Button btnCopy;
         private Label lblStatus;
         private Label lblTitle;
+        private CheckBox chkLowercase;
+        private CheckBox chkUppercase;
+        private CheckBox chkNumbers;
+        private CheckBox chkSpecialCharacters;
     }
 }
