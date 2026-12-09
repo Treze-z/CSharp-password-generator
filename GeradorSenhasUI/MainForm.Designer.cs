@@ -91,6 +91,7 @@
             // 
             btnCopy.Anchor = AnchorStyles.Top;
             btnCopy.BackColor = Color.MediumBlue;
+            btnCopy.Enabled = false;
             btnCopy.Font = new Font("Segoe UI", 10F);
             btnCopy.ForeColor = Color.White;
             btnCopy.Location = new Point(211, 389);
@@ -104,7 +105,7 @@
             // lblStatus
             // 
             lblStatus.Anchor = AnchorStyles.Top;
-            lblStatus.ForeColor = Color.Green;
+            lblStatus.ForeColor = Color.MediumSeaGreen;
             lblStatus.Location = new Point(166, 434);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(240, 34);
