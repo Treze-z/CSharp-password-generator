@@ -127,6 +127,7 @@
             // 
             // MainForm
             // 
+            AcceptButton = btnGenerate;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DimGray;
@@ -138,9 +139,11 @@
             Controls.Add(btnGenerate);
             Controls.Add(nudPasswordLength);
             Controls.Add(lblPasswordLenght);
+            KeyPreview = true;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Password Generator";
+            Load += MainForm_Load;
             ((System.ComponentModel.ISupportInitialize)nudPasswordLength).EndInit();
             ResumeLayout(false);
             PerformLayout();
