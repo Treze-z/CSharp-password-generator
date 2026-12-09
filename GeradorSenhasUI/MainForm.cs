@@ -12,6 +12,7 @@ public partial class MainForm : Form
         }
         else
         {
+            lblStatus.ForeColor = Color.Red;
             lblStatus.Text = "Generate a password first!";
         }
         
@@ -22,6 +23,7 @@ public partial class MainForm : Form
         PasswordGeneratorService generator = new PasswordGeneratorService();
         string newPassword = generator.GeneratePassword(Convert.ToInt32(nudPasswordLength.Value));
         txtGeneratedPassword.Text = newPassword;
+        lblStatus.ForeColor = Color.Green;
         lblStatus.Text = "Password generated successfully!";
     }
     public MainForm()

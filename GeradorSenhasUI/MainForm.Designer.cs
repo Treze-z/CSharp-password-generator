@@ -42,7 +42,7 @@
             // 
             lblPasswordLenght.Anchor = AnchorStyles.Top;
             lblPasswordLenght.AutoSize = true;
-            lblPasswordLenght.Location = new Point(184, 187);
+            lblPasswordLenght.Location = new Point(231, 195);
             lblPasswordLenght.Name = "lblPasswordLenght";
             lblPasswordLenght.Size = new Size(97, 15);
             lblPasswordLenght.TabIndex = 1;
@@ -51,7 +51,8 @@
             // nudPasswordLength
             // 
             nudPasswordLength.Anchor = AnchorStyles.Top;
-            nudPasswordLength.Location = new Point(218, 219);
+            nudPasswordLength.BackColor = Color.Gainsboro;
+            nudPasswordLength.Location = new Point(264, 230);
             nudPasswordLength.Maximum = new decimal(new int[] { 64, 0, 0, 0 });
             nudPasswordLength.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             nudPasswordLength.Name = "nudPasswordLength";
@@ -63,40 +64,48 @@
             // btnGenerate
             // 
             btnGenerate.Anchor = AnchorStyles.Top;
-            btnGenerate.Location = new Point(161, 271);
+            btnGenerate.BackColor = Color.MediumBlue;
+            btnGenerate.Font = new Font("Segoe UI", 10F);
+            btnGenerate.ForeColor = Color.White;
+            btnGenerate.Location = new Point(211, 290);
             btnGenerate.Name = "btnGenerate";
-            btnGenerate.Size = new Size(151, 23);
+            btnGenerate.Size = new Size(151, 28);
             btnGenerate.TabIndex = 3;
             btnGenerate.Text = "Generate Password";
-            btnGenerate.UseVisualStyleBackColor = true;
+            btnGenerate.UseVisualStyleBackColor = false;
             btnGenerate.Click += btnGenerate_Click;
             // 
             // txtGeneratedPassword
             // 
             txtGeneratedPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtGeneratedPassword.Location = new Point(12, 350);
+            txtGeneratedPassword.BackColor = Color.Gainsboro;
+            txtGeneratedPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtGeneratedPassword.Location = new Point(12, 338);
             txtGeneratedPassword.Name = "txtGeneratedPassword";
             txtGeneratedPassword.ReadOnly = true;
-            txtGeneratedPassword.Size = new Size(460, 23);
+            txtGeneratedPassword.Size = new Size(560, 27);
             txtGeneratedPassword.TabIndex = 4;
             txtGeneratedPassword.TextAlign = HorizontalAlignment.Center;
             // 
             // btnCopy
             // 
             btnCopy.Anchor = AnchorStyles.Top;
-            btnCopy.Location = new Point(161, 389);
+            btnCopy.BackColor = Color.MediumBlue;
+            btnCopy.Font = new Font("Segoe UI", 10F);
+            btnCopy.ForeColor = Color.White;
+            btnCopy.Location = new Point(211, 389);
             btnCopy.Name = "btnCopy";
-            btnCopy.Size = new Size(151, 23);
+            btnCopy.Size = new Size(151, 27);
             btnCopy.TabIndex = 5;
             btnCopy.Text = "Copy Password";
-            btnCopy.UseVisualStyleBackColor = true;
-            btnCopy.Click += this.btnCopy_Click;
+            btnCopy.UseVisualStyleBackColor = false;
+            btnCopy.Click += btnCopy_Click;
             // 
             // lblStatus
             // 
             lblStatus.Anchor = AnchorStyles.Top;
             lblStatus.ForeColor = Color.Green;
-            lblStatus.Location = new Point(116, 434);
+            lblStatus.Location = new Point(166, 434);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(240, 34);
             lblStatus.TabIndex = 6;
@@ -109,7 +118,7 @@
             lblTitle.ForeColor = Color.MediumBlue;
             lblTitle.Location = new Point(1, 110);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(483, 67);
+            lblTitle.Size = new Size(583, 67);
             lblTitle.TabIndex = 7;
             lblTitle.Text = "Password Generator";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -119,7 +128,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(484, 561);
+            BackColor = Color.DimGray;
+            ClientSize = new Size(584, 561);
             Controls.Add(lblTitle);
             Controls.Add(lblStatus);
             Controls.Add(btnCopy);
