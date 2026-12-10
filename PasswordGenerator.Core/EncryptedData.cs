@@ -1,6 +1,4 @@
-﻿
-// reúne tudo criado de PasswordEncryptionService para simplificar o movimento das criptografias
-// agrupa o ciphertext, nonce e tag de autenticação
+﻿// agrupa os 3 resultados feitos pelo aes-gcm: ciphertext, nonce e tag de autenticação
 
 namespace PasswordGenerator.Core
 {
