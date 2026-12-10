@@ -1,6 +1,7 @@
 ﻿using System;
-using System.Text;
+using System.Data;
 using System.Security.Cryptography;
+using System.Text;
 
 // cuida da criptografia e descriptografia das senhas com AES-GCM
 
@@ -35,6 +36,24 @@ namespace PasswordGenerator.Core
             using AesGcm aesgcm = new AesGcm(dataKey, 16);
             aesgcm.Decrypt(encryptedData.Nonce, encryptedData.Ciphertext, encryptedData.Tag, decryptArray);
             return Encoding.UTF8.GetString(decryptArray);
+        }
+
+        public EncryptedData EncryptData(byte [] encryptionKey, byte[] data)
+        {
+            byte[] secondNonce = GenerateNonce();
+            byte[] secondCipher = new byte[data.Length];
+            byte[] secondTag = new byte[16];
+            using AesGcm aesgcm = new AesGcm(encryptionKey, 16);
+            aesgcm.Encrypt(secondNonce, data, secondCipher, secondTag);
+            return new EncryptedData(secondCipher, secondNonce, secondTag);
+        }
+
+        public byte[] DecryptData(byte[] encryptionKey, EncryptedData encryptedData)
+        {
+            byte[] decryptData = new byte[encryptedData.Ciphertext.Length];
+            using AesGcm aesgcm = new AesGcm(encryptionKey, 16);
+            aesgcm.Decrypt(encryptedData.Nonce, encryptedData.Ciphertext, encryptedData.Tag, decryptData);
+            return decryptData;
         }
 
     }
