@@ -61,17 +61,17 @@ namespace PasswordGenerator.Core
             using SqliteConnection vaultLoad = GetConnection();
             using SqliteCommand unloadVault = vaultLoad.CreateCommand();
             unloadVault.CommandText = ("SELECT\r\n   " +
-                " kdf_algorithm,\r\n   " +
-                " salt,\r\n    " +
-                "encrypted_dek,\r\n    " +
-                "nonce,\r\n    " +
-                "tag,\r\n    " +
-                "memory_size,\r\n    " +
-                "iterations,\r\n    " +
-                "degree_of_parallelism\r\n" +
-                "FROM Vault\r\n" +
-                "ORDER BY id DESC\r\n" +
-                "LIMIT 1;");
+            " kdf_algorithm,\r\n   " +
+            " salt,\r\n    " +
+            "encrypted_dek,\r\n    " +
+            "nonce,\r\n    " +
+            "tag,\r\n    " +
+            "memory_size,\r\n    " +
+            "iterations,\r\n    " +
+            "degree_of_parallelism\r\n" +
+            "FROM Vault\r\n" +
+            "ORDER BY id DESC\r\n" +
+            "LIMIT 1;");
             using SqliteDataReader readCode = unloadVault.ExecuteReader();
             if (!readCode.Read())
                 return null;
@@ -93,19 +93,19 @@ namespace PasswordGenerator.Core
             using SqliteConnection passwordConnection = GetConnection();
             using SqliteCommand passwordCommand = passwordConnection.CreateCommand();
             passwordCommand.CommandText = ("INSERT INTO Passwords (\r\n    " +
-                "site_name,\r\n    " +
-                "username,\r\n    " +
-                "password,\r\n    " +
-                "notes,\r\n    " +
-                "nonce,\r\n    " +
-                "tag\r\n)\r\n" +
-                "VALUES (\r\n    " +
-                "@site_name,\r\n    " +
-                "@username,\r\n    " +
-                "@password,\r\n    " +
-                "@notes,\r\n    " +
-                "@nonce,\r\n    " +
-                "@tag\r\n);");
+            "site_name,\r\n    " +
+            "username,\r\n    " +
+            "password,\r\n    " +
+            "notes,\r\n    " +
+            "nonce,\r\n    " +
+            "tag\r\n)\r\n" +
+            "VALUES (\r\n    " +
+            "@site_name,\r\n    " +
+            "@username,\r\n    " +
+            "@password,\r\n    " +
+            "@notes,\r\n    " +
+            "@nonce,\r\n    " +
+            "@tag\r\n);");
             passwordCommand.Parameters.AddWithValue("@site_name", siteName);
             passwordCommand.Parameters.AddWithValue("@username", username);
             passwordCommand.Parameters.AddWithValue("@password", encryptedPassword.Ciphertext);
@@ -121,17 +121,17 @@ namespace PasswordGenerator.Core
             using SqliteConnection passwordSearch = GetConnection();
             using SqliteCommand showPassword = passwordSearch.CreateCommand();
             showPassword.CommandText = ("""
-                SELECT
-                    id,
-                    site_name,
-                    username,
-                    password,
-                    notes,
-                    nonce,
-                    tag
-                FROM Passwords
-                ORDER BY id ASC;
-                """);
+            SELECT
+            id,
+            site_name,
+            username,
+            password,
+            notes,
+            nonce,
+            tag
+            FROM Passwords
+            ORDER BY id ASC;
+            """);
             using SqliteDataReader readPasswords = showPassword.ExecuteReader();
             while (readPasswords.Read())
             {
@@ -154,6 +154,28 @@ namespace PasswordGenerator.Core
                 passwordList.Add(currentPassword);
             }
             return passwordList;
+        }
+
+        public void UpdatePassword(int id, string siteName, string username, EncryptedData encryptedPassword, string? notes)
+        {
+            using SqliteConnection passwordConnection = GetConnection();
+            using SqliteCommand passwordCommand = passwordConnection.CreateCommand();
+            passwordCommand.CommandText = ("UPDATE Passwords SET " +
+            "site_name = @site_name, " +
+            "username = @username, " +
+            "password = @password, " +
+            "notes = @notes, " +
+            "nonce = @nonce, " +
+            "tag = @tag " +
+            "WHERE id = @id;");
+            passwordCommand.Parameters.AddWithValue("@id", id);
+            passwordCommand.Parameters.AddWithValue("@site_name", siteName);
+            passwordCommand.Parameters.AddWithValue("@username", username);
+            passwordCommand.Parameters.AddWithValue("@password", encryptedPassword.Ciphertext);
+            passwordCommand.Parameters.AddWithValue("@notes", (object?)notes ?? DBNull.Value);
+            passwordCommand.Parameters.AddWithValue("@nonce", encryptedPassword.Nonce);
+            passwordCommand.Parameters.AddWithValue("@tag", encryptedPassword.Tag);
+            passwordCommand.ExecuteNonQuery();
         }
     }   
 }
