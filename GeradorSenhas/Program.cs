@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using TextCopy;
 
 // tem using sobrando, apagar depois
 // SqliteConnection faz conexão com o banco 
@@ -99,7 +100,7 @@ namespace GeradorSenhas
                 }
             }
 
-            List<PasswordData> completeList = database.LoadPasswords();
+            List<PasswordData> completeList = database.LoadPasswords(); // método de pesquisa
             string? searchTerm;
             bool foundMatch = false;
 
@@ -117,6 +118,43 @@ namespace GeradorSenhas
             if (!foundMatch)
             {
                 Console.Write("No credentials found matching your search.");
+            }
+
+            int selectedId;
+            bool foundCredential = false;
+            PasswordData? selectedCredential = null;
+
+            while (true)  // procura do input com a lista - ID
+            {
+                Console.Write("Please Enter the password's ID: ");
+                if (int.TryParse(Console.ReadLine(), out selectedId) == false)
+                {
+                    Console.Write("Please Enter a valid ID.");
+                    continue;
+                }
+                foreach (PasswordData credential in completeList)
+                {
+                    if (credential.Id == selectedId)
+                    {
+                        selectedCredential = credential;
+                        foundCredential = true;
+                        break;
+                    }
+                }
+                if (!foundCredential)
+                {
+                    Console.Write("No ID found.");
+                    continue;
+                }
+                break;
+            }
+
+            if (selectedCredential != null)
+            {
+                byte[] decryptCredencial = encryptionService.DecryptData(dek, selectedCredential.EncryptedPassword);
+                string stringCredential = Encoding.UTF8.GetString(decryptCredencial);
+                ClipboardService.SetText(stringCredential);
+                Console.Write("Password copied to clipboard!");
             }
 
             while (true)
