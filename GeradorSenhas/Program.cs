@@ -99,6 +99,26 @@ namespace GeradorSenhas
                 }
             }
 
+            List<PasswordData> completeList = database.LoadPasswords();
+            string? searchTerm;
+            bool foundMatch = false;
+
+            Console.Write("Search (Press Enter to show all): ");
+            searchTerm = Console.ReadLine() ?? "";
+            foreach (PasswordData credential in completeList)
+            {
+                if (credential.SiteName.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) || credential.Username.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine($"ID: {credential.Id} | Site: {credential.SiteName} | Username: {credential.Username}");
+                    foundMatch = true;
+                }
+            }
+
+            if (!foundMatch)
+            {
+                Console.Write("No credentials found matching your search.");
+            }
+
             while (true)
             {
                 int tamanho;
