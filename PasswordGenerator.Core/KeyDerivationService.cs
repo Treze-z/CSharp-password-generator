@@ -10,18 +10,15 @@ namespace PasswordGenerator.Core
         {
             return RandomNumberGenerator.GetBytes(16);
         }
-        public byte[] DeriveKey(string masterPassword, byte[] salt) // deriva uma chave de proteção de 32 bytes usando Argon2id
+        public byte[] DeriveKey(string masterPassword, byte[] salt, int memorySize, int iterations, int degreeOfParallelism) // deriva uma chave de proteção de 32 bytes usando Argon2id
         {
             byte[] masterConverter = Encoding.UTF8.GetBytes(masterPassword);
             using Argon2id argon2 = new Argon2id(masterConverter);
             argon2.Salt = salt;
-            argon2.MemorySize = 19456;
-            argon2.Iterations = 3;
-            argon2.DegreeOfParallelism = 1;
+            argon2.MemorySize = memorySize;
+            argon2.Iterations = iterations;
+            argon2.DegreeOfParallelism = degreeOfParallelism;
             return argon2.GetBytes(32);
         }
-
     }
-
-
 }

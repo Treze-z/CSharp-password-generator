@@ -109,7 +109,7 @@ namespace PasswordGenerator.Core
             passwordCommand.Parameters.AddWithValue("@site_name", siteName);
             passwordCommand.Parameters.AddWithValue("@username", username);
             passwordCommand.Parameters.AddWithValue("@password", encryptedPassword.Ciphertext);
-            passwordCommand.Parameters.AddWithValue("@notes", notes);
+            passwordCommand.Parameters.AddWithValue("@notes", (object?)notes ?? DBNull.Value);
             passwordCommand.Parameters.AddWithValue("@nonce", encryptedPassword.Nonce);
             passwordCommand.Parameters.AddWithValue("@tag", encryptedPassword.Tag);
             passwordCommand.ExecuteNonQuery();

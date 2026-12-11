@@ -1,7 +1,9 @@
 ﻿using Microsoft.Data.Sqlite;
 using PasswordGenerator.Core;
 using System;
+using System.Linq.Expressions;
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 // tem using sobrando, apagar depois
@@ -14,6 +16,30 @@ namespace GeradorSenhas
 {
     internal class Program
     {
+        static string ReadMasterPassword()
+        {
+            StringBuilder receiveMain = new StringBuilder();
+            while (true)
+            {
+                ConsoleKeyInfo pressedKey = Console.ReadKey(intercept: true);
+                if (pressedKey.Key == ConsoleKey.Enter)
+                {
+                    break;
+                }
+                else if (pressedKey.Key == ConsoleKey.Backspace)
+                {
+                    if (receiveMain.Length > 0)
+                    {
+                        receiveMain.Remove(receiveMain.Length - 1, 1);
+                    }
+                }
+                else if (!char.IsControl(pressedKey.KeyChar))
+                {
+                    receiveMain.Append(pressedKey.KeyChar);
+                }
+            }
+            return receiveMain.ToString();
+        }
 
         static void Main(string[] args)
         {
@@ -21,130 +47,60 @@ namespace GeradorSenhas
             Console.WriteLine("Password Generator");
             PasswordGeneratorService generator = new PasswordGeneratorService();
 
-
-
-            string masterPasswordTest = "Teste-Cofre-FM-2026!";
-            string passwordToTest = "SenhaTemporaria123";
-
             DatabaseService database = new DatabaseService();
             PasswordEncryptionService encryptionService = new PasswordEncryptionService();
             KeyDerivationService keyDerivationService = new KeyDerivationService();
+            VaultData? storage = database.LoadVault();
+            byte[] dek;
 
-            // 1. Gerar uma nova DEK e um Salt
-            byte[] originalDEK = encryptionService.GenerateDataKey();
-            byte[] salt = keyDerivationService.GenerateSalt();
-
-            // 2. Derivar a chave de proteção
-            byte[] protectionKey = keyDerivationService.DeriveKey(
-                masterPasswordTest,
-                salt
-            );
-
-            // 3. Criptografar a DEK
-            EncryptedData encryptedDEK = encryptionService.EncryptData(
-                protectionKey,
-                originalDEK
-            );
-
-            // 4. Salvar o novo Vault
-            database.SaveVault(
-                "Argon2id",
-                salt,
-                encryptedDEK,
-                19456,
-                3,
-                1
-            );
-
-            // 5. Recuperar o Vault do SQLite
-            VaultData? loadedVault = database.LoadVault();
-
-            if (loadedVault is null)
+            if (storage == null) // criação de um novo vault
             {
-                Console.WriteLine("Vault não encontrado.");
-            }
-            else
-            {
-                // 6. Derivar novamente a chave de proteção
-                byte[] recoveredProtectionKey = keyDerivationService.DeriveKey(
-                    masterPasswordTest,
-                    loadedVault.Salt
-                );
-
-                // 7. Recuperar a DEK
-                byte[] recoveredDEK = encryptionService.DecryptData(
-                    recoveredProtectionKey,
-                    loadedVault.EncryptedDEK
-                );
-
-                bool dekMatches = CryptographicOperations.FixedTimeEquals(
-                    originalDEK,
-                    recoveredDEK
-                );
-
-                Console.WriteLine($"Vault recuperado: {loadedVault.KdfAlgorithm}");
-                Console.WriteLine($"DEK recuperada: {dekMatches}");
-
-                if (dekMatches)
+                string masterPassword;
+                while (true)
                 {
-                    // 8. Preparar uma credencial de teste
-                    string siteNameTest = "Site de teste " + Guid.NewGuid().ToString("N");
-                    string usernameTest = "usuario.teste";
-
-                    byte[] passwordBytes = Encoding.UTF8.GetBytes(passwordToTest);
-
-                    // 9. Criptografar a senha
-                    EncryptedData encryptedPassword = encryptionService.EncryptData(
-                        recoveredDEK,
-                        passwordBytes
-                    );
-
-                    // 10. Salvar a credencial
-                    database.SavePassword(
-                        siteNameTest,
-                        usernameTest,
-                        encryptedPassword,
-                        "Registro temporário de teste"
-                    );
-
-                    // 11. Recuperar todas as credenciais
-                    List<PasswordData> loadedPasswords = database.LoadPasswords();
-
-                    bool passwordFound = false;
-
-                    foreach (PasswordData savedPassword in loadedPasswords)
+                    Console.WriteLine("Please enter your master password.\n");
+                    masterPassword = ReadMasterPassword();
+                    if (string.IsNullOrWhiteSpace(masterPassword))
                     {
-                        if (savedPassword.SiteName == siteNameTest &&
-                            savedPassword.Username == usernameTest)
-                        {
-                            // 12. Descriptografar a senha recuperada
-                            byte[] decryptedBytes = encryptionService.DecryptData(
-                                recoveredDEK,
-                                savedPassword.EncryptedPassword
-                            );
-
-                            string recoveredPassword = Encoding.UTF8.GetString(decryptedBytes);
-
-                            bool passwordMatches = recoveredPassword == passwordToTest;
-
-                            Console.WriteLine($"Senha recuperada: {passwordMatches}");
-
-                            passwordFound = true;
-                            break;
-                        }
+                        Console.WriteLine("Please enter a valid password.\n");
+                        continue;
                     }
-
-                    if (!passwordFound)
+                    break;
+                }
+                dek = encryptionService.GenerateDataKey();
+                byte[] salt = keyDerivationService.GenerateSalt();
+                byte[] protectionKey = keyDerivationService.DeriveKey(masterPassword, salt, 19456, 3, 1);
+                EncryptedData dekCrypt = encryptionService.EncryptData(protectionKey, dek);
+                database.SaveVault("Argon2id", salt, dekCrypt, 19456, 3, 1);
+            }
+            else // debloqueio de um vault existente
+            {
+                string masterPassword;
+                while (true)
+                {
+                    Console.WriteLine("Please enter your master password.\n");
+                    masterPassword = ReadMasterPassword();
+                    if (string.IsNullOrWhiteSpace(masterPassword))
                     {
-                        Console.WriteLine("Credencial de teste não encontrada.");
+                        Console.WriteLine("Please enter a valid password.\n");
+                        continue;
                     }
+                    byte[] recoveryKey = keyDerivationService.DeriveKey(masterPassword, storage.Salt, storage.MemorySize, storage.Iterations, storage.DegreeOfParallelism);
+                    try
+                    {
+                        dek = encryptionService.DecryptData(recoveryKey, storage.EncryptedDEK);
+                    }
+                    catch (CryptographicException)
+                    {
+                        Console.WriteLine("Unable to unlock the vault. Please check your master password and try again.\n");
+                        continue;
+                    }
+                    break;
                 }
             }
 
-
             while (true)
             {
-
                 int tamanho;
 
                 while (true) // adicionado um loop para validar o input e repetir a solicitação até receber um valor válido
@@ -163,21 +119,35 @@ namespace GeradorSenhas
 
                 string senha = generator.GeneratePassword(tamanho, true, true, true, true); // chama o gerador através de metodo da biblioteca 
 
-                Console.WriteLine("\n Please enter the website or app name:");
-                string sitename = Console.ReadLine();
 
-                Console.WriteLine("\n Please enter your username or email:");
-                string username = Console.ReadLine();
-
-                DatabaseService callConnection = new DatabaseService();
-                using (SqliteConnection madeConnection = callConnection.GetConnection())
+                string? sitename;
+                string? username;
+                while (true)
                 {
-                   SqliteCommand command = new SqliteCommand ("INSERT INTO Passwords (site_name, username, password)" +
-                       "VALUES (@site_name, @username, @password)", madeConnection);
-                    command.Parameters.AddWithValue("@site_name", sitename);
-                    command.Parameters.AddWithValue("@username", username);
-                    command.Parameters.AddWithValue("@password", senha);
+                    Console.WriteLine("\nPlease enter the website or app name: ");
+                    sitename = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(sitename))
+                    {
+                        Console.WriteLine("Please enter a valid sitename.\n");
+                        continue;
+                    }
+                    break;
                 }
+                while (true)
+                {
+                    Console.WriteLine("\nPlease enter your username or email: ");
+                    username = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(username))
+                    {
+                        Console.WriteLine("Please enter a valid username.\n");
+                        continue;
+                    }
+                    break;
+                }
+                
+                byte[] passwordBytes = Encoding.UTF8.GetBytes(senha); //criptografia da senha
+                EncryptedData passwordCrypt = encryptionService.EncryptData(dek, passwordBytes);
+                database.SavePassword(sitename, username, passwordCrypt, null);
 
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine($"\nPassword: {senha}\n");
