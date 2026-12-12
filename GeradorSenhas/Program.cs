@@ -2,6 +2,7 @@
 using PasswordGenerator.Core;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.Design;
 using System.Linq.Expressions;
 using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography;
@@ -153,104 +154,134 @@ namespace GeradorSenhas
 
             if (selectedCredential != null) // edição das credenciais
             {
-                /* byte[] decryptCredencial = encryptionService.DecryptData(dek, selectedCredential.EncryptedPassword);
-                string stringCredential = Encoding.UTF8.GetString(decryptCredencial);
-                ClipboardService.SetText(stringCredential);
-                Console.Write("Password copied to clipboard!"); */
-                string updatedSiteName = selectedCredential.SiteName;
-                string updatedUsername = selectedCredential.Username;
-                EncryptedData updatedEncryptedPassword = selectedCredential.EncryptedPassword;
-                string? updatedNotes = selectedCredential.Notes;
-                int editChoice;
+                int actionChoice;
+
                 while (true)
                 {
-                    Console.WriteLine("Menu - Please Enter the number.\n" +
-                    ("1.Edit Site/App\n") +
-                    ("2.Edit Username/Email\n") +
-                    ("3.Edit Password\n") +
-                    ("4.Edit Notes\n"));
-                    if (int.TryParse(Console.ReadLine(), out editChoice) == false)
-                    {
-                        Console.Write("Please Enter a valid input");
-                        continue;
-                    }
-                    if (editChoice < 1 || editChoice > 4)
-                    {
-                        Console.Write("Please Enter a valid input");
-                        continue;
-                    }
-                    break;
-
+                     Console.WriteLine("Please Enter the number.\n" +
+                     ("1.Copy Password\n") +
+                     ("2.Edit Credential\n"));
+                     if (int.TryParse(Console.ReadLine(), out actionChoice) == false)
+                        {
+                            Console.Write("Please choose a valiable option.");
+                            continue;
+                        }
+                     if (actionChoice < 1 || actionChoice > 2)
+                        {
+                            Console.Write("Please choose a valiable option.");
+                            continue;
+                        }
+                break;
                 }
-                switch (editChoice)
+                switch (actionChoice)
                 {
-                    case 1:
-                    {
-                        while (true)
-                        {
-                            Console.Write("Please insert a new name: ");
-                            string? newSiteName = Console.ReadLine();
-                            if (string.IsNullOrWhiteSpace(newSiteName))
-                            {
-                                Console.Write("Name is required.");
-                                continue;
-                            }
-                            updatedSiteName = newSiteName;
+                     case 1:
+                     {
+                            byte[] decryptCredencial = encryptionService.DecryptData(dek, selectedCredential.EncryptedPassword);
+                            string stringCredential = Encoding.UTF8.GetString(decryptCredencial);
+                            ClipboardService.SetText(stringCredential);
+                            Console.Write("Password copied to clipboard!");
                             break;
-                        }
-                    break;
-                    }
-                    case 2:
-                    {
-                        while (true)
-                        {
-                            Console.Write("Please insert a username or e-mail: ");
-                            string? newUsername = Console.ReadLine();
-                            if (string.IsNullOrWhiteSpace(newUsername))
+                     }
+                     case 2:
+                     {
+                            string updatedSiteName = selectedCredential.SiteName;
+                            string updatedUsername = selectedCredential.Username;
+                            EncryptedData updatedEncryptedPassword = selectedCredential.EncryptedPassword;
+                            string? updatedNotes = selectedCredential.Notes;
+                            int editChoice;
+                            while (true)
                             {
-                                Console.Write("New user or e-mail is required.");
-                                continue;
-                            }
-                            updatedUsername = newUsername;
-                            break;
-                        }
-                    break;
-                    }
+                                Console.WriteLine("Menu - Please Enter the number.\n" +
+                                ("1.Edit Site/App\n") +
+                                ("2.Edit Username/Email\n") +
+                                ("3.Edit Password\n") +
+                                ("4.Edit Notes\n"));
+                                if (int.TryParse(Console.ReadLine(), out editChoice) == false)
+                                {
+                                    Console.Write("Please Enter a valid input");
+                                    continue;
+                                }
+                                if (editChoice < 1 || editChoice > 4)
+                                {
+                                    Console.Write("Please Enter a valid input");
+                                    continue;
+                                }
+                                break;
 
-                    case 3:
-                    {
-                        while (true)
-                        {
-                            Console.Write("Please insert a password: ");
-                            string? newPassword = Console.ReadLine();
-                            if (string.IsNullOrWhiteSpace(newPassword))
-                            {
-                                Console.Write("A new password is required.");
-                                continue;
                             }
-                            byte[] byteNewPassword = Encoding.UTF8.GetBytes(newPassword);
-                            updatedEncryptedPassword = encryptionService.EncryptData(dek, byteNewPassword);
+                            switch (editChoice)
+                            {
+                                case 1:
+                                    {
+                                        while (true)
+                                        {
+                                        Console.Write("Please insert a new name: ");
+                                        string? newSiteName = Console.ReadLine();
+                                        if (string.IsNullOrWhiteSpace(newSiteName))
+                                         {
+                                            Console.Write("Name is required.");
+                                            continue;
+                                         }
+                                        updatedSiteName = newSiteName;
+                                        break;
+                                         }
+                                break;
+                                    }
+                                case 2:
+                                {
+                                    while (true)
+                                    {
+                                        Console.Write("Please insert a username or e-mail: ");
+                                        string? newUsername = Console.ReadLine();
+                                        if (string.IsNullOrWhiteSpace(newUsername))
+                                        {
+                                            Console.Write("New user or e-mail is required.");
+                                            continue;
+                                        }
+                                        updatedUsername = newUsername;
+                                        break;
+                                    }
+                                    break;
+                                }
+
+                                case 3:
+                                {
+                                    while (true)
+                                    {
+                                        Console.Write("Please insert a password: ");
+                                        string? newPassword = Console.ReadLine();
+                                        if (string.IsNullOrWhiteSpace(newPassword))
+                                        {
+                                            Console.Write("A new password is required.");
+                                            continue;
+                                        }
+                                        byte[] byteNewPassword = Encoding.UTF8.GetBytes(newPassword);
+                                        updatedEncryptedPassword = encryptionService.EncryptData(dek, byteNewPassword);
+                                        break;
+                                    }
+                                    break;
+                                }
+                                case 4:
+                                {
+                                    Console.Write("Please insert some note: ");
+                                    string? newNotes = Console.ReadLine();
+                                    if (string.IsNullOrWhiteSpace(newNotes))
+                                    {
+                                        updatedNotes = null;
+                                    }
+                                    else
+                                    {
+                                        updatedNotes = newNotes;
+                                    }
+                                    break;
+                                }
+                            }
+                            database.UpdatePassword(selectedId, updatedSiteName, updatedUsername, updatedEncryptedPassword, updatedNotes);
+                            Console.Write("Credential updated successfully!");
                             break;
-                        }
-                    break;
-                    }
-                    case 4:
-                    {
-                        Console.Write("Please insert some note: ");
-                        string? newNotes = Console.ReadLine();
-                        if (string.IsNullOrWhiteSpace(newNotes))
-                        {
-                            updatedNotes = null;
-                        }
-                        else
-                        {
-                            updatedNotes = newNotes;
-                        }
-                    break;
-                    }
+                     }
                 }
-                database.UpdatePassword(selectedId, updatedSiteName, updatedUsername, updatedEncryptedPassword, updatedNotes);
-                Console.Write("Credential updated successfully!");
             }
 
             while (true)
