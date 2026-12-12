@@ -177,5 +177,14 @@ namespace PasswordGenerator.Core
             passwordCommand.Parameters.AddWithValue("@tag", encryptedPassword.Tag);
             passwordCommand.ExecuteNonQuery();
         }
+
+        public void DeletePassword(int id)
+        {
+            using SqliteConnection passwordConnection = GetConnection();
+            using SqliteCommand passwordCommand = passwordConnection.CreateCommand();
+            passwordCommand.CommandText = ("DELETE FROM Passwords WHERE id = @id;");
+            passwordCommand.Parameters.AddWithValue("@id", id);
+            passwordCommand.ExecuteNonQuery();
+        }
     }   
 }

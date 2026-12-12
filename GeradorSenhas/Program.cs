@@ -158,15 +158,16 @@ namespace GeradorSenhas
 
                 while (true)
                 {
-                     Console.WriteLine("Please Enter the number.\n" +
-                     ("1.Copy Password\n") +
-                     ("2.Edit Credential\n"));
+                    Console.WriteLine("Please Enter the number.\n" +
+                    ("1.Copy Password\n") +
+                    ("2.Edit Credential\n") +
+                    ("3.Delete Credential\n"));
                      if (int.TryParse(Console.ReadLine(), out actionChoice) == false)
                         {
                             Console.Write("Please choose a valiable option.");
                             continue;
                         }
-                     if (actionChoice < 1 || actionChoice > 2)
+                     if (actionChoice < 1 || actionChoice > 3)
                         {
                             Console.Write("Please choose a valiable option.");
                             continue;
@@ -279,6 +280,30 @@ namespace GeradorSenhas
                             }
                             database.UpdatePassword(selectedId, updatedSiteName, updatedUsername, updatedEncryptedPassword, updatedNotes);
                             Console.Write("Credential updated successfully!");
+                            break;
+                     }
+                     case 3:
+                     {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine("Do you really want to delete this password? Y/N (A deleted password cannot be restored.)");
+                            ConsoleKey deleteConfirmation = Console.ReadKey(intercept: true).Key;
+                            while (deleteConfirmation != ConsoleKey.Y && deleteConfirmation != ConsoleKey.N)
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                Console.WriteLine("\nInvalid option. Please enter 'Y' or 'N'.");
+                                deleteConfirmation = Console.ReadKey(intercept: true).Key;
+                            }
+                            if (deleteConfirmation == ConsoleKey.Y)
+                            {
+                                Console.ForegroundColor = ConsoleColor.Blue;
+                                database.DeletePassword(selectedId);
+                                Console.WriteLine("Password deleted.");
+                            }
+                            else
+                            {
+                                Console.ForegroundColor = ConsoleColor.Blue;
+                                Console.WriteLine("Operation canceled.");
+                            }
                             break;
                      }
                 }
