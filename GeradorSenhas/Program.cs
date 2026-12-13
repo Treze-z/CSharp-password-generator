@@ -1,20 +1,8 @@
-﻿using Microsoft.Data.Sqlite;
-using PasswordGenerator.Core;
+﻿using PasswordGenerator.Core;
 using System;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.Design;
-using System.Linq.Expressions;
-using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using TextCopy;
-
-// tem using sobrando, apagar depois
-// SqliteConnection faz conexão com o banco 
-// SqliteCommand representa um comando SQL para ser executado
-// ExecuteNonQuery() executa comando que altera dados, como insert
-
 
 namespace GeradorSenhas
 {
@@ -52,6 +40,7 @@ namespace GeradorSenhas
             PasswordGeneratorService generator = new PasswordGeneratorService();
 
             DatabaseService database = new DatabaseService();
+            database.InitializeDatabase();
             PasswordEncryptionService encryptionService = new PasswordEncryptionService();
             KeyDerivationService keyDerivationService = new KeyDerivationService();
             VaultData? storage = database.LoadVault();
@@ -69,6 +58,13 @@ namespace GeradorSenhas
                         Console.WriteLine("Please enter a valid password.\n");
                         continue;
                     }
+                    Console.WriteLine("Please confirm your master password.\n");
+                    string confirmPassword = ReadMasterPassword();
+                    if (!string.Equals(masterPassword, confirmPassword, StringComparison.Ordinal))
+                    {
+                        Console.WriteLine("Passwords do not match. Please try again.\n");
+                        continue;
+                    }
                     break;
                 }
                 dek = encryptionService.GenerateDataKey();
@@ -79,6 +75,11 @@ namespace GeradorSenhas
             }
             else // debloqueio de um vault existente
             {
+                if (!string.Equals(storage.KdfAlgorithm, "Argon2id", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("Unsupported key derivation algorithm.");
+                    return;
+                }
                 string masterPassword;
                 while (true)
                 {
@@ -211,10 +212,17 @@ namespace GeradorSenhas
                                     {
                                         case 1:
                                             {
-                                                byte[] decryptCredencial = encryptionService.DecryptData(dek, selectedCredential.EncryptedPassword);
-                                                string stringCredential = Encoding.UTF8.GetString(decryptCredencial);
-                                                ClipboardService.SetText(stringCredential);
-                                                Console.Write("Password copied to clipboard!");
+                                                try
+                                                {
+                                                    byte[] decryptCredencial = encryptionService.DecryptData(dek, selectedCredential.EncryptedPassword);
+                                                    string stringCredential = Encoding.UTF8.GetString(decryptCredencial);
+                                                    ClipboardService.SetText(stringCredential);
+                                                    Console.Write("Password copied to clipboard!");
+                                                }
+                                                catch (CryptographicException)
+                                                {
+                                                    Console.WriteLine("Unable to verify credential integrity. Password was not copied.");
+                                                }
                                                 break;
                                             }
                                         case 2:
@@ -365,10 +373,9 @@ namespace GeradorSenhas
                                 }
 
                                 string senha = generator.GeneratePassword(tamanho, true, true, true, true); // chama o gerador através de metodo da biblioteca 
-
-
                                 string? sitename;
                                 string? username;
+
                                 while (true)
                                 {
                                     Console.WriteLine("\nPlease enter the website or app name: ");

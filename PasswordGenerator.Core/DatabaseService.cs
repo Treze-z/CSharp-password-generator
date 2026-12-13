@@ -1,7 +1,12 @@
 ﻿using Microsoft.Data.Sqlite;
 using System.Collections.Generic;
+using System.IO;
 
 // cuida da conexão com o banco
+// SqliteConnection faz conexão com o banco
+// SqliteCommand representa um comando SQL para ser executado
+// ExecuteNonQuery() executa comando que altera dados, como insert
+
 
 namespace PasswordGenerator.Core
 {
@@ -12,7 +17,11 @@ namespace PasswordGenerator.Core
 
         public DatabaseService()
         {
-            _dbAccess = @"Data Source=C:\Users\Administrador\source\repos\Projetos\GeradorSenhasCódigo\Database\password_manager.db";
+            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string appDirectory = Path.Combine(localAppData, "PasswordGenerator");
+            Directory.CreateDirectory(appDirectory);
+            string databasePath = Path.Combine(appDirectory, "password_manager.db");
+            _dbAccess = $"Data Source={databasePath}";
         }
         public SqliteConnection GetConnection()
         {
@@ -20,7 +29,37 @@ namespace PasswordGenerator.Core
             createInstance.Open();
             return createInstance;
         }
+        public void InitializeDatabase()
+        {
+            using SqliteConnection connection = GetConnection();
+            using SqliteCommand command = connection.CreateCommand();
 
+            command.CommandText = """
+            CREATE TABLE IF NOT EXISTS Vault (
+                id INTEGER PRIMARY KEY,
+                kdf_algorithm TEXT NOT NULL,
+                salt BLOB NOT NULL,
+                encrypted_dek BLOB NOT NULL,
+                nonce BLOB NOT NULL,
+                tag BLOB NOT NULL,
+                memory_size INTEGER NOT NULL,
+                iterations INTEGER NOT NULL,
+                degree_of_parallelism INTEGER NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS Passwords (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                site_name TEXT NOT NULL,
+                username TEXT NOT NULL,
+                password BLOB NOT NULL,
+                notes TEXT,
+                nonce BLOB NOT NULL,
+                tag BLOB NOT NULL
+            );
+            """;
+
+            command.ExecuteNonQuery();
+        }
         public void SaveVault(string kdfAlgorithm, byte[] salt, EncryptedData encryptedDEK, int memorySize, int iterations, int degreeOfParallelism)
         {
             using SqliteConnection connectionReceived = GetConnection();
